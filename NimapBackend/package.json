@@ -1,0 +1,16 @@
+{
+  "name": "nimapbackend",
+  "version": "1.0.0",
+  "description": "Backend for nimap assessment round2",
+  "license": "ISC",
+  "author": "Pratik Mehta",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "express": "^5.2.1",
+    "mongoose": "^9.1.5"
+  }
+}

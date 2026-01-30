@@ -17,10 +17,11 @@ const run = async () => {
 run();
 
 app.get("/noofproductsbycategory/:catid",async(req,res)=>{
-    const [count]=await db.query("SELECT COUNT(*) FROM products where categoryId= "+req.params.catid)
+    const [count]=await db.query("SELECT COUNT(*) FROM products where categoryId= "+req.params.catid);
+    console.log(count[0]["COUNT(*)"]);
     if(count)
     {
-        res.json({"count":count});
+        res.json({"count":count[0]["COUNT(*)"]});
     }
     else{
         res.json({"error":"Could not retrieve no of products"}); 

@@ -29,7 +29,7 @@ app.get("/noofproductsbycategory/:catid",async(req,res)=>{
 });
 
 app.get("/productsbycategory/:catid",async(req,res)=>{
-    const [rows]=await db.query("SELECT * FROM products WHERE categoryId= "+req.params.catid+" LIMIT "+req.body.pageSize+" OFFSET "+(req.body.pageNumber-1)*req.body.pageSize+";");
+    const [rows]=await db.query("SELECT p.productId,p.productName,p.sellingPrice,p.image_url,c.categoryName FROM products p JOIN categories c ON p.categoryId=c.categoryId WHERE p.categoryId= "+req.params.catid+" LIMIT "+req.query.pageSize+" OFFSET "+(req.query.pageNumber-1)*req.query.pageSize+";");
     if(rows)
     {
         res.json({rows:rows})

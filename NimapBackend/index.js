@@ -86,7 +86,7 @@ app.get("/categories",async(req,res)=>{
 });
 
 app.post("/categories/:name",async(req,res)=>{
-    const insertnewcategory=await db.query(`INSERT INTO categories(categoryName) VALUES(${req.params.name})`);
+    const insertnewcategory=await db.query(`INSERT INTO categories(categoryName) VALUES('${req.params.name}')`);
     if(insertnewcategory)
     {
         res.json({"message":"New category added"});

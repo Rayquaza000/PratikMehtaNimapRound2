@@ -79,6 +79,9 @@ function Products() {
                 console.log(json_response.message);
                 fetchCount();
                 fetchPerPageData();
+                setAddProductName("");
+                setAddSellingPrice("");
+                setAddImageURL("");
             }
             else{
                 throw new Error(response.error);
@@ -92,11 +95,11 @@ function Products() {
   return (
     <div className='flex flex-col items-center'>
         <div className='flex flex-wrap p-3'>
-            <span>ProductName: </span>
+            <span>ProductName: &nbsp;</span>
             <input type="text" className='border' value={addProductName} onChange={(e)=>{setAddProductName(e.target.value)}}></input>
-            <span className='ml-2'>SellingPrice: </span>
+            <span className='ml-3'>SellingPrice: &nbsp;</span>
             <input type='number' className='border' value={addSellingPrice} onChange={(e)=>{setAddSellingPrice(e.target.value)}}></input>
-            <span className='ml-2'>ImageURL: </span>
+            <span className='ml-3'>ImageURL: &nbsp;</span>
             <input type="text" className='border' value={addImageURL} onChange={(e)=>{setAddImageURL(e.target.value)}}></input>
             <button className='border text-white font-bold bg-blue-600 ml-2 px-2' onClick={()=>{handleAddProduct()}}>Add product</button>
         </div>
@@ -106,7 +109,7 @@ function Products() {
             {
                 pages.map((element,key) => {
                     return(
-                        <span key={key} onClick={()=>{setPageNumber(element)}} className='hover:underline hover:cursor-pointer'> {element} </span>
+                        <span key={key} onClick={(e)=>{setPageNumber(element)}} className='hover:underline hover:cursor-pointer active:underline'> {element} </span>
                     )
                 })
             }
@@ -115,7 +118,7 @@ function Products() {
             {
                 productsPerPageData?.rows?.map((item,key)=>{
                     return(
-                        <Product key={key} image_url={item.image_url} productName={item.productName} sellingPrice={item.sellingPrice} categoryName={item.categoryName} productid={item.productId} categoryid={item.categoryId} refetch={fetchPerPageData}/>
+                        <Product key={key} image_url={item.image_url} productName={item.productName} sellingPrice={item.sellingPrice} categoryName={item.categoryName} productid={item.productId} categoryid={item.categoryId} refetch={fetchPerPageData} fetchCount={fetchCount}/>
                     );
                 })
             }

@@ -10,8 +10,11 @@ function Products() {
     const [productsPerPageData,setProductsPerPageData]=useState(null);
     const [pages,setPages]=useState([0]);
     const [pageNumber,setPageNumber]=useState(1);
-    useEffect(()=>{
-        const fetchCount=async ()=>{
+    const [addProductName,setAddProductName]=useState("");
+    const [addSellingPrice,setAddSellingPrice]=useState("");
+    const [addImageURL,setAddImageURL]=useState("");
+
+    const fetchCount=async ()=>{
         try{
             const response = await fetch(`http://localhost:3000/noofproductsbycategory/${categoryid}`);
             if(response.ok)
@@ -40,11 +43,13 @@ function Products() {
             console.log(error);
         }    
         }
+    useEffect(()=>{
+        
         fetchCount();
     },[categoryid]);
 
-    useEffect(()=>{
-        const fetchPerPageData=async()=>{
+
+    const fetchPerPageData=async()=>{
             try{
                 const response=await fetch("http://localhost:3000/productsbycategory/"+categoryid+"?pageSize=10&pageNumber="+pageNumber);
                 if (response.ok)
@@ -58,11 +63,43 @@ function Products() {
                 console.log(error)
             }
         }
+
+
+    useEffect(()=>{
+        
         fetchPerPageData();
     },[pageNumber])
 
+    async function handleAddProduct(){
+        try{
+            const response=await fetch("http://localhost:3000/addnewproducttocategory",{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({productName:addProductName,sellingPrice:addSellingPrice,image_url:addImageURL,categoryId:categoryid})})
+            if(response.ok)
+            {
+                const json_response=await response.json();
+                console.log(json_response.message);
+                fetchCount();
+                fetchPerPageData();
+            }
+            else{
+                throw new Error(response.error);
+            }
+        }
+        catch(error)
+        {
+            console.log(error)
+        }
+    }
   return (
     <div className='flex flex-col items-center'>
+        <div className='flex flex-wrap p-3'>
+            <span>ProductName: </span>
+            <input type="text" className='border' value={addProductName} onChange={(e)=>{setAddProductName(e.target.value)}}></input>
+            <span className='ml-2'>SellingPrice: </span>
+            <input type='number' className='border' value={addSellingPrice} onChange={(e)=>{setAddSellingPrice(e.target.value)}}></input>
+            <span className='ml-2'>ImageURL: </span>
+            <input type="text" className='border' value={addImageURL} onChange={(e)=>{setAddImageURL(e.target.value)}}></input>
+            <button className='border text-white font-bold bg-blue-600 ml-2 px-2' onClick={()=>{handleAddProduct()}}>Add product</button>
+        </div>
         <span className='bg-black text-white text-[20px] px-4 py-2 block w-full'>Total products in this category: {productCount}</span>
         <div className='mt-4 text-[18px]'>
             <span>Page No.:</span>
@@ -78,7 +115,7 @@ function Products() {
             {
                 productsPerPageData?.rows?.map((item,key)=>{
                     return(
-                        <Product key={key} image_url={item.image_url} productName={item.productName} sellingPrice={item.sellingPrice} categoryName={item.categoryName}/>
+                        <Product key={key} image_url={item.image_url} productName={item.productName} sellingPrice={item.sellingPrice} categoryName={item.categoryName} productid={item.productId} categoryid={item.categoryId} refetch={fetchPerPageData}/>
                     );
                 })
             }

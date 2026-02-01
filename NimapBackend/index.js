@@ -29,7 +29,7 @@ app.get("/noofproductsbycategory/:catid",async(req,res)=>{
 });
 
 app.get("/productsbycategory/:catid",async(req,res)=>{
-    const [rows]=await db.query("SELECT p.productId,p.productName,p.sellingPrice,p.image_url,c.categoryName FROM products p JOIN categories c ON p.categoryId=c.categoryId WHERE p.categoryId= "+req.params.catid+" LIMIT "+req.query.pageSize+" OFFSET "+(req.query.pageNumber-1)*req.query.pageSize+";");
+    const [rows]=await db.query("SELECT p.productId,p.productName,p.sellingPrice,p.image_url,c.categoryName,c.categoryId FROM products p JOIN categories c ON p.categoryId=c.categoryId WHERE p.categoryId= "+req.params.catid+" LIMIT "+req.query.pageSize+" OFFSET "+(req.query.pageNumber-1)*req.query.pageSize+";");
     if(rows)
     {
         res.json({rows:rows})
@@ -41,7 +41,7 @@ app.get("/productsbycategory/:catid",async(req,res)=>{
 
 app.post("/addnewproducttocategory",async (req,res)=>{
     const {productName,sellingPrice,image_url,categoryId}=req.body;
-    const newproduct=await db.query(`INSERT INTO products (productName,sellingPrice,image_url,categoryId) VALUES(${productName},${sellingPrice},${image_url},${categoryId})`);
+    const newproduct=await db.query(`INSERT INTO products (productName,sellingPrice,image_url,categoryId) VALUES('${productName}',${sellingPrice},'${image_url}',${categoryId})`);
     if(newproduct)
     {
         res.json({"message":"new product entered into database"})
@@ -53,7 +53,7 @@ app.post("/addnewproducttocategory",async (req,res)=>{
 
 app.put("/product/:id",async(req,res)=>{
     const {productName,sellingPrice,image_url,categoryId}=req.body;
-    const [updaterecord]=await db.query(`UPDATE products SET productName=${productName},sellingPrice=${sellingPrice},image_url=${image_url},categoryId=${categoryId} WHERE productId=${req.params.id}`);
+    const [updaterecord]=await db.query(`UPDATE products SET productName='${productName}',sellingPrice=${sellingPrice},image_url='${image_url}',categoryId=${categoryId} WHERE productId=${req.params.id}`);
     if(updaterecord)
     {
         res.json({"message":"product details updated"});

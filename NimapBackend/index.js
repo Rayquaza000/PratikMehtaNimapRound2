@@ -97,7 +97,8 @@ app.post("/categories/:name",async(req,res)=>{
 });
 
 app.put("/category/:id",async(req,res)=>{
-    const affected=await db.query(`UPDATE categories SET categoryName=${req.body.categoryName} WHERE categoryId=${req.params.id}`);
+    const {categoryName}=req.body;
+    const affected=await db.query(`UPDATE categories SET categoryName='${categoryName}' WHERE categoryId=${req.params.id}`);
     if(affected)
     {
         res.json({"message":"Category updated"});
